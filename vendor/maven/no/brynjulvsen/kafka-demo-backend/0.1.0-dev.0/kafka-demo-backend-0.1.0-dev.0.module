@@ -1,0 +1,204 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "no.brynjulvsen",
+    "module": "kafka-demo-backend",
+    "version": "0.1.0-dev.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-webmvc",
+          "version": {
+            "requires": "4.1.1"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-websocket",
+          "version": {
+            "requires": "4.1.1"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-kafka",
+          "version": {
+            "requires": "4.1.1"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-validation",
+          "version": {
+            "requires": "4.1.1"
+          }
+        },
+        {
+          "group": "tools.jackson.module",
+          "module": "jackson-module-kotlin",
+          "version": {
+            "requires": "3.1.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-reflect",
+          "version": {
+            "requires": "2.3.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-reflect",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kafka-demo-backend-0.1.0-dev.0.jar",
+          "url": "kafka-demo-backend-0.1.0-dev.0.jar",
+          "size": 43484,
+          "sha512": "c00cfd9882c20c0cacbef40669352bb274a9a5c9c09242e4ad89161f52774339afb7635e29b85292e3712a22fe85b966e69051f10b9e513631bfcbeae3fbcdfa",
+          "sha256": "e95cc41c20c19c6e5673c6f26465144ddf6713fe5092b2c11673d180124a258e",
+          "sha1": "93d9d4983f8b78d859ba278b7f4064c096ac78a6",
+          "md5": "affb67d4ece6fdc5b3d69a078e023ed7"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-webmvc",
+          "version": {
+            "requires": "4.1.1"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-websocket",
+          "version": {
+            "requires": "4.1.1"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-kafka",
+          "version": {
+            "requires": "4.1.1"
+          }
+        },
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-validation",
+          "version": {
+            "requires": "4.1.1"
+          }
+        },
+        {
+          "group": "tools.jackson.module",
+          "module": "jackson-module-kotlin",
+          "version": {
+            "requires": "3.1.5"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-reflect",
+          "version": {
+            "requires": "2.3.21"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-reflect",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kafka-demo-backend-0.1.0-dev.0.jar",
+          "url": "kafka-demo-backend-0.1.0-dev.0.jar",
+          "size": 43484,
+          "sha512": "c00cfd9882c20c0cacbef40669352bb274a9a5c9c09242e4ad89161f52774339afb7635e29b85292e3712a22fe85b966e69051f10b9e513631bfcbeae3fbcdfa",
+          "sha256": "e95cc41c20c19c6e5673c6f26465144ddf6713fe5092b2c11673d180124a258e",
+          "sha1": "93d9d4983f8b78d859ba278b7f4064c096ac78a6",
+          "md5": "affb67d4ece6fdc5b3d69a078e023ed7"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "kafka-demo-backend-0.1.0-dev.0-sources.jar",
+          "url": "kafka-demo-backend-0.1.0-dev.0-sources.jar",
+          "size": 11086,
+          "sha512": "f148f1a0ed96e974739c6add864a936668ecf9745d1d566a75b2afe38f70fd017382e9d14574486a7b0432f6ab5cdfdd84b1e1091482bdfa4643a7d1b53dd1b9",
+          "sha256": "4c4bbc33c4e098dfdde45e63d43a3f521f0a53e5d7225125f0f9d952af700575",
+          "sha1": "d677dcaf6f56e506a5fafb8fd9154d294c085106",
+          "md5": "90beb88156231179e4c7b28f599bce01"
+        }
+      ]
+    }
+  ]
+}

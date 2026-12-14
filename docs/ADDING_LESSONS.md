@@ -124,7 +124,7 @@ Preserve keyboard navigation outside form controls. Use labels and native button
 
 ## Verify and deliver
 
-Use the root README's build and run commands. Static source changes require a refreshed Spring resource output; a running JAR will not pick up source edits. When testing the JAR, rebuild with `./gradlew -PkafkaDemoCore=../kafka-demo bootJar` and restart the existing application rather than accidentally running a second consumer with the same group. Check the actual Docker context and application state first; the Docker build is an alternative when local Java execution is unavailable.
+Use the root README's build and run commands. Static source changes require a refreshed Spring resource output; a running JAR will not pick up source edits. When testing the JAR, rebuild with `./gradlew bootJar` and restart the existing application rather than accidentally running a second consumer with the same group. Check the actual Docker context and application state first; the Docker build is an alternative when local Java execution is unavailable.
 
 For slide wording/layout changes, inspect the affected rendered slides; no new behavioral test is needed. For concept or control changes, test the new observable behavior plus the affected shared behavior: navigation keeps one socket, topic changes reset state, rendering handles null/text payloads, history remains bounded, and failed production leaves controls usable. Choose the relevant cases instead of repeating every check for every edit. Run backend tests when backend behavior changes.
 
@@ -201,15 +201,20 @@ is panel-local while membership and per-group settings are backend-owned, and wh
 the widget status is an observation summary rather than a broker-state claim.
 
 
-## Shared core assets
+## Shared toolkit assets
 
-`js/live-client.js` is the lesson adapter over `/kafka-demo/js/kafka-client.js`.
-It owns experiment parsing, commands and freshness. Core supplies transport, record
-validation and the basic Kafka API. `mountConcepts`, `dispatchConcepts` and
-`initializeDeck` come from `/kafka-demo/js/deck.js`. The core supplies default theme tokens and shared selectors; the lessons-local
-`css/palette.css` overrides colors for this deck. Lesson CSS contains partitioning,
-ordering and experiment-specific selectors.
-Shared contracts: [core authoring guide](../../kafka-demo/docs/ADDING_LESSONS.md).
+The deck imports `/toolkit/js/deck.js` and uses the compatibility theme followed
+by the local palette. See [toolkit maintenance](../README.md#toolkit-maintenance).
+The local `js/kafka-client.js` validates records and calls the Kafka APIs over
+the toolkit transport. `js/live-client.js` adds experiment commands and freshness.
+Use the existing connection. The optional concept hook `onTransport(detail)` gets
+connection status independently of `onExperiment(snapshot)`.
+
+The groups view uses `mountSourceStatus` for broker sample age and connection
+status. Its companion `groups-code` slide uses `mountCodeInspector` to display
+the subscription through the first poll from the packaged ExperimentRuntime.kt.
+Keep the excerpt boundaries in `js/slides.js` and browser checks aligned if you
+change the worker loop.
 
 ## First-session explanation slides and live demos
 

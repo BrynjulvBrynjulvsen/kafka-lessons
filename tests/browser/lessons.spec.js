@@ -42,9 +42,13 @@ test('numbered ordering and experiment controls preserve one transport', async (
   expect((await (await request.get('/api/experiment')).json()).members.map(m => m.id)).toEqual(membersBefore);
   for (const width of [1440, 1024]) {
     await page.setViewportSize({ width, height: width === 1440 ? 960 : 768 });
-    for (const id of ['ordering', 'groups', 'offsets', 'lag']) {
+    for (const id of ['ordering', 'groups', 'groups-code', 'offsets', 'lag']) {
       await page.evaluate(id => { location.hash = `/${id}`; }, id);
       await expect(page.locator('section.present')).toHaveAttribute('id', id);
+      if (id === 'groups-code') {
+        await expect(page.locator('#worker-source code')).toContainText('kafka.subscribe(');
+        await expect(page.locator('#worker-source code')).toContainText('kafka.poll(Duration.ofMillis(250))');
+      }
       const fits = await page.locator(`#${id}`).evaluate(el => {
         const box = el.getBoundingClientRect();
         return box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth;
@@ -79,11 +83,15 @@ test('experiment errors recover controls and stale observations are labelled', a
   await page.goto('/#/offsets');
   const reset = page.locator('#offsets').getByRole('button', { name: 'Reset inactive' });
   await expect(reset).toBeEnabled();
+  const status = page.locator('#groups .demo-source-status');
+  await expect(status).toHaveAttribute('data-state', 'fresh');
   await reset.click();
   await expect(page.locator('#offsets .command-status')).toHaveText('Stop all group members first');
   await expect(reset).toBeEnabled();
   expect(commands).toBe(1);
   await page.evaluate(() => { location.hash = '/lag'; });
   await expect(page.locator('#lag .lag-row')).toContainText('No commit');
+  await expect(status).toHaveAttribute('data-state', 'stale', { timeout: 10000 });
+  await expect(status).toContainText('Subscribed');
   await expect(page.locator('#lag .sample-label')).toContainText('STALE', { timeout: 10000 });
 });

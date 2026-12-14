@@ -1,0 +1,15 @@
+/* Neutral starter theme. Use compatibility.css instead for the legacy deck appearance. */
+@import './components.css';
+:root { color-scheme:light; --bg:#f8fafc; --ink:#172033; --muted:#475569; --accent:#1d4ed8; --line:#94a3b8; --surface:#fff; }
+* { box-sizing:border-box; }
+body, .reveal-viewport { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,sans-serif; }
+.reveal { font-size:25px; }
+.reveal .slides { text-align:left; }
+h1,h2,h3 { line-height:1.15; }
+h1 { font-size:2.8em; } h2 { font-size:2em; } h3 { font-size:1.25em; }
+p { line-height:1.5; }
+a, .reveal .controls, .reveal .progress { color:var(--accent); }
+input,textarea,select,button { font:inherit; padding:.4em .6em; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:.25em; }
+button,summary { cursor:pointer; } button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+pre { padding:1em; border:1px solid var(--line); background:var(--surface); font-size:.8em; line-height:1.5; }

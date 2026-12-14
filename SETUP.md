@@ -12,24 +12,16 @@ are needed.
 - **IntelliJ IDEA with Kotlin support**, or another Kotlin-capable IDE. Select
   JDK 21 for both the project SDK and Gradle JVM.
 - **A modern browser** and free local ports **8080** (slides), **8081** (Kafbat UI), and **9094** (Kafka).
-- **The lesson and core source folders**, supplied by the facilitator. If cloning
-  them, install Git too. Keep the supplied matching revisions together.
+- **The kafka-lessons folder**, including the supplied `vendor/` directory.
 - **Internet access for the first run**, to download the Kafka image, Gradle and
   Java dependencies. Complete the readiness check below before arriving.
 
 You do not need to install Gradle, a standalone Kotlin compiler, Node.js, or Kafka
 on your computer. The Gradle wrapper supplies the build tooling and Kotlin compiler.
 
-## 1. Arrange the source folders
+## 1. Open the project
 
-Unpack or clone the supplied sources side by side:
-
-```text
-your-workspace/
-  kafka-demo/       # shared libraries
-  kafka-lessons/    # application and slides; open this folder in IntelliJ
-```
-
+Unpack or clone `kafka-lessons`. The Kafka backend and browser assets are included.
 Run the following commands in a terminal inside `kafka-lessons`.
 On Windows, replace `./gradlew` with `.\gradlew.bat`; keep the other arguments.
 
@@ -67,7 +59,7 @@ connect to this Compose broker at `kafka:9092`.
 ## 3. Start the slides
 
 ```sh
-./gradlew -PkafkaDemoCore=../kafka-demo bootRun
+./gradlew bootRun
 ```
 
 Leave this terminal running. Open **http://localhost:8080/** for the explanations and live demos. Wait for the backend
@@ -81,22 +73,14 @@ card. That checks the browser, application, producer, broker and consumer togeth
 
 ## 4. Edit and run code
 
-Open `kafka-lessons` as a Gradle project in IntelliJ. To let IDE Gradle imports
-resolve the sibling libraries, create an untracked `gradle.properties` in
-`kafka-lessons` containing:
-
-```properties
-kafkaDemoCore=../kafka-demo
-```
-
-Reload the Gradle project. Run its `bootRun` task from the Gradle tool window, or
+Open `kafka-lessons` as a Gradle project in IntelliJ. Run its `bootRun` task from the Gradle tool window, or
 keep using the terminal command above. Stop the previous application before
 starting another. After code changes, stop and rerun it; Kafka can stay running.
 
 Useful starting points:
 
-- **Send records:** `kafka-demo/backend/src/main/kotlin/io/bekk/kafkademo/core/MessageController.kt`
-  uses `KafkaTemplate`.
+- **Send records:** `src/main/resources/static/js/kafka-client.js` calls the producer API.
+  Inspect `MessageController.kt` in the staged backend sources JAR under `vendor/maven/`.
 - **Poll, process and commit:** `src/main/kotlin/io/bekk/kafkalessons/ExperimentRuntime.kt`
   contains the experiment `Worker` and its `KafkaConsumer` loop.
 - **Slide content:** `src/main/resources/static/index.html` (explanations and live demos).
@@ -129,7 +113,7 @@ Repeat steps 2 and 3 to start fresh.
 | Docker connection error | Start Docker and wait until its engine is ready. |
 | Port already in use | Stop the other application using 8080, Kafbat UI using 8081, or broker using 9094, including an old workshop setup. |
 | Java/Gradle version error | Select JDK 21 in `JAVA_HOME` and the IDE's Gradle JVM. |
-| Cannot resolve core dependencies | Check the sibling directory names and the `-PkafkaDemoCore=../kafka-demo` argument or IDE property above. |
+| Cannot resolve core dependencies | Check that `vendor/maven/` was included and remove any old `kafkaDemoCore` Gradle property. |
 | Kafka unavailable or missing topics | Run `docker compose ps`, inspect `docker compose logs kafka`, and rerun `docker compose run --rm init-topics`. |
 | Send succeeds but no card appears | Wait for observer assignment; use one lesson application instance. |
 

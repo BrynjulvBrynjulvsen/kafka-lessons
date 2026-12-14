@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kafka · Something happened. Who needs to know?</title>
-  <link rel="stylesheet" href="/kafka-demo/vendor/reveal/reveal.css">
-  <link rel="stylesheet" href="/kafka-demo/css/theme.css">
+  <link rel="stylesheet" href="/toolkit/vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="/toolkit/css/compatibility.css">
+  <link rel="stylesheet" href="/toolkit/css/components.css">
   <link rel="stylesheet" href="css/palette.css">
   <link rel="stylesheet" href="css/slides.css">
   <link rel="stylesheet" href="css/story.css">
@@ -223,11 +224,7 @@ offset = record.offset()</code></pre><div><p>Return to the experiment. Make both
     </section>
 
     <section id="groups-code"><p class="eyebrow">GROUPS / INSPECT &amp; CHANGE</p><h2>Membership belongs to the backend.</h2>
-      <div class="code-layout"><pre><code>// ExperimentRuntime.kt
-GROUP_ID_CONFIG = group
-kafka.subscribe(listOf(topic), listener)
-val records = kafka.poll(...)
-// listener reports actual assignments</code></pre><div><p>Change member count in group A. Then start B and send a fresh workload.</p><p>One owner per partition per stable group. More members than partitions means idle members.</p></div></div>
+      <div class="code-layout"><div id="worker-source">Loading the consumer loop…</div><div><p>Change member count in group A. Then start B and send a fresh workload.</p><p>One owner per partition per stable group. More members than partitions means idle members.</p></div></div>
       <p class="footnote">Slides share one observation socket. Navigation and browser reconnect do not change group membership.</p>
     </section>
 

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "package": "demo-browser-local",
+  "version": "0.1.0-dev.0",
+  "files": {
+    "NOTICE.txt": "28044db440b0cd585c86b2b5bc2697a4660cf157136a77877727b3d199162eb5",
+    "PROVENANCE.json": "dcf8f063751182515f185f90d63902ddba20f67b604eb4cf6713e53e9e4f77ac",
+    "css/compatibility.css": "6d1a0a8addb2cc8d636b812b7195ae0c3ccef308c931cdfed9be52df727e6bc4",
+    "css/components.css": "772a3b979e382adcf762f76ba91a157a61cc9ff7667aa25d15145996cd451c4f",
+    "css/theme.css": "9f677c4b260d961c13aedf70cb010bb8cfae659d9fc0cb098939a0f17fa46e7a",
+    "js/code-inspector.js": "c64aca3f2c8b27599d75024028028c2a6938f3f037ea3e4b2efd220d9913f9c4",
+    "js/deck.js": "044e94af0c163bfda1494647916ce503aa762c746b604c504ab0fdf55e839062",
+    "js/live-client.js": "a6cdb1a94144ec1e22fed6f831d338524cadd10af0547347a9a287b054ac2fe6",
+    "js/source-status.js": "f32fc558a9ea5aa9b16421bc8c1191214e807f75f61ed7da771a3aee5a2d9a27",
+    "licenses/kafka-demo-APACHE-2.0.txt": "fea26e329e7dd773fbee25b903a6fcdd6a38d689f7983b62592cbd470a004450",
+    "vendor/reveal/LICENSE": "34014800f4126ac2525e224166f099f26628612e95c41f76d70841b63138c989",
+    "vendor/reveal/reveal.css": "68f915a11ebf7203c0446576b7e952ff61c5dd02134a8a226ffaf62ed42136d2",
+    "vendor/reveal/reveal.esm.js": "50e198be47bef94b553614bdc34979ac60f0a3c24a0280ff378fc3e877a64f01"
+  }
+}

@@ -91,3 +91,11 @@
 .notification-card strong { font-size:19px; }
 .notification-card p { font-size:18px; margin:8px 0; overflow-wrap:anywhere; }
 .notification-empty { font-size:20px; border:1px dashed var(--line); padding:35px 24px; line-height:1.5; }
+
+.group-source { grid-column: 1 / -1; }
+.group-source .demo-source-status { font-size: 15px; padding: 6px 10px; }
+#worker-source { min-width: 0; height: 390px; }
+#worker-source summary { font-size: 22px; color: var(--accent); }
+#worker-source p { font-size: 16px; margin: 8px 0; }
+#worker-source pre { max-height: 295px; padding: 12px; font-size: 16px; line-height: 1.45; }
+#worker-source code { white-space: pre-wrap; overflow-wrap: anywhere; }
