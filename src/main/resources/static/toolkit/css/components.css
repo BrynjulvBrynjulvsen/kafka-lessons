@@ -1,0 +1,8 @@
+.demo-source-status { display:flex; flex-wrap:wrap; gap:.4rem 1rem; padding:.6rem; border:1px solid var(--line, #64748b); border-radius:.3rem; font-size:.8em; }
+.demo-source-status[data-state="stale"], .demo-source-status[data-state="error"] { border-style:dashed; }
+.demo-source-status > span { overflow-wrap:anywhere; }
+.demo-code-inspector { max-width:100%; margin-block:1rem; }
+.demo-code-inspector summary { cursor:pointer; }
+.demo-code-inspector p { font-size:.75em; overflow-wrap:anywhere; }
+.demo-code-inspector pre { max-height:45vh; max-width:100%; overflow:auto; text-align:left; }
+.demo-code-inspector code { white-space:pre; font-family:ui-monospace,monospace; }

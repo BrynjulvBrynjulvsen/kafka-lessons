@@ -1,11 +1,32 @@
-import { node, groupName, sampleLabel } from './experiment-view.js';
+import { mountSourceStatus } from '/toolkit/js/source-status.js';
+import { node, groupName } from './experiment-view.js';
 export function mountGroups(root) {
   const view = root.querySelector('[data-role="experiment-view"]');
-  function reset() { view.textContent = 'Start a demo member. Browser viewers are not group members.'; }
+  const host = node('div', '', 'group-source');
+  const status = mountSourceStatus(host);
+  let transportText = 'Waiting for stream';
+  let source;
+  function renderStatus() { status.update({ ...source, transportText }); }
+  function reset() {
+    source = { state: 'unknown', text: 'Waiting for experiment offsets' };
+    renderStatus();
+    view.replaceChildren(host, node('p', 'Start a demo member. Browser viewers are not group members.'));
+  }
   reset();
-  return { reset, onRecord() {}, onExperiment(s) {
-    view.replaceChildren(node('p', sampleLabel(s), 'sample-label'));
-    view.firstChild.style.gridColumn = '1 / -1';
+  return { reset, onRecord() {}, onTransport(detail) {
+    transportText = detail.text;
+    renderStatus();
+  }, onExperiment(s) {
+    const stale = s.error?.startsWith('STALE') || s.at - s.sampledAt > 5000;
+    const state = s.error ? (s.error.startsWith('STALE') ? 'stale' : 'error')
+      : !s.sampledAt ? 'unknown' : stale ? 'stale' : 'fresh';
+    source = {
+      state, sampledAt: s.sampledAt ? new Date(s.sampledAt).toLocaleTimeString() : null,
+      text: s.error || (state === 'unknown' ? 'Waiting for broker offsets'
+        : `${stale ? 'STALE · ' : ''}Broker sample · non-atomic`),
+    };
+    renderStatus();
+    view.replaceChildren(host);
     s.groups.forEach(group => {
       const panel = node('article', '', 'group-panel'); panel.append(node('h3', `Group ${groupName(group)}`));
       const members = s.members.filter(m => m.group === group && m.state !== 'stopped');

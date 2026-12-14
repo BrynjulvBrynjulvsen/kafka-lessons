@@ -1,0 +1,17 @@
+Demo browser toolkit — local development distribution
+
+Extracted from https://github.com/BrynjulvBrynjulvsen/kafka-demo
+revision 937b37a6f73d21690628341d6760c8f02b4025af.
+Original paths are recorded in PROVENANCE.json with SHA-256 hashes.
+js/deck.js, js/live-client.js and css/compatibility.css are unmodified copies.
+Their Apache License 2.0 is preserved in licenses/kafka-demo-APACHE-2.0.txt.
+The compatibility theme retains the original Bekk attribution and appearance;
+this does not imply endorsement or grant trademark rights.
+
+Reveal.js 5.2.1 is copied unchanged from kafka-demo's pinned vendor snapshot.
+Copyright (C) 2011-2024 Hakim El Hattab, http://hakim.se, and reveal.js contributors
+Its MIT license is preserved at vendor/reveal/LICENSE.
+
+New toolkit code and distribution license remain pending owner selection.
+package.json is private and UNLICENSED to prevent premature publication; this
+metadata does not override the licenses of the extracted third-party files.

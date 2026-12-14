@@ -1,4 +1,5 @@
-import { mountConcepts, dispatchConcepts } from '/kafka-demo/js/deck.js';
+import { mountConcepts, dispatchConcepts } from '/toolkit/js/deck.js';
+import { mountCodeInspector } from '/toolkit/js/code-inspector.js';
 import { LiveClient } from './live-client.js';
 import { mountNotifications } from './concepts/notifications.js';
 import { wireNotifications } from './controls/notification-controls.js';
@@ -11,6 +12,28 @@ import { mountLag } from './concepts/lag.js';
 import { wireOrdering } from './controls/ordering-controls.js';
 import { wireExperimentControls } from './controls/experiment-controls.js';
 
+async function showWorkerSource() {
+  const root = document.querySelector('#worker-source');
+  try {
+    const response = await fetch('/lesson-source/ExperimentRuntime.kt');
+    if (!response.ok) throw new Error();
+    const lines = (await response.text()).split(/\r?\n/);
+    const start = lines.findIndex(line => line.includes('kafka.subscribe('));
+    const end = lines.findIndex(line => line.includes('val records = kafka.poll('));
+    if (start < 0 || end < start) throw new Error();
+    const indent = lines[start].indexOf('kafka.subscribe');
+    root.replaceChildren();
+    mountCodeInspector(root, {
+      title: 'Inspect subscription and polling', language: 'kotlin',
+      sourceLabel: `ExperimentRuntime.kt · lines ${start + 1}–${end + 1}`,
+      source: lines.slice(start, end + 1).map(line => line.slice(indent)).join('\n'),
+    });
+    root.querySelector('details').open = true;
+  } catch {
+    root.textContent = 'Source unavailable. Open ExperimentRuntime.kt in the project.';
+  }
+}
+void showWorkerSource();
 const client = new LiveClient();
 const concepts = { notifications: mountNotifications, partitioning: mountPartitioning, ordering: mountOrdering, groups: mountGroups, offsets: mountOffsets, lag: mountLag };
 const mounted = mountConcepts(document.querySelectorAll('[data-concept]'), concepts);
@@ -22,6 +45,7 @@ let busy = false;
 client.addEventListener('status', ({ detail }) => {
   connection.textContent = detail.state === 'live' ? detail.text.replace(' · no replay', ' · no browser replay') : detail.text;
   connection.dataset.state = detail.state;
+  dispatch('onTransport', detail);
   if (detail.state !== 'live') notificationControls.markStale();
 });
 function dispatch(method, detail) { dispatchConcepts(mounted, method, detail); }
@@ -86,9 +110,9 @@ window.addEventListener('pagehide', () => client.disconnect());
 window.addEventListener('pageshow', event => { if (event.persisted && topic.value) client.connect(topic.value); });
 void discover();
 try {
-  const { initializeDeck } = await import('/kafka-demo/js/deck.js');
+  const { initializeDeck } = await import('/toolkit/js/deck.js');
   await initializeDeck();
 } catch {
-  connection.textContent = 'Slides could not load reveal.js. Run npm ci and npm run vendor, then rebuild.';
+  connection.textContent = 'Slides could not load reveal.js. Run npm ci and npm run assets:sync, then rebuild.';
   document.querySelector('.reveal').style.overflow = 'auto';
 }

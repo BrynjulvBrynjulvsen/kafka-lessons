@@ -1,7 +1,8 @@
 # Kafka lessons
 
 Runnable partitioning, ordering, consumer groups, offsets/replay and lag lessons.
-Depends on the sibling [Kafka core](../kafka-demo/README.md).
+This checkout includes staged builds of the [demo toolkit](https://github.com/BrynjulvBrynjulvsen/demo-toolkit)
+and Kafka backend. Participants need only this repository.
 
 ## First-time setup
 
@@ -25,7 +26,7 @@ docker exec kafka1 kafka-topics --bootstrap-server kafka1:9092 \
   --create --if-not-exists --topic kafka-demo-lab --partitions 3 --replication-factor 1
 docker exec kafka1 kafka-topics --bootstrap-server kafka1:9092 \
   --create --if-not-exists --topic kafka-demo-confirmations --partitions 3 --replication-factor 1
-./gradlew -PkafkaDemoCore=../kafka-demo bootRun
+KAFKA_BOOTSTRAP_SERVERS=localhost:9094 ./gradlew bootRun
 ```
 
 The backend listens at `http://localhost:8080`. Topics must exist before startup; the consumer does not create topics. Existing topics are never resized by the application. The optional experiment API can reset offsets only for its inactive allowlisted groups.
@@ -68,7 +69,7 @@ kafka-topics --bootstrap-server localhost:32095 \
 ```
 
 Stop any existing lesson backend on port 8080, build the JAR with
-`./gradlew -PkafkaDemoCore=../kafka-demo bootJar`,
+`./gradlew bootJar`,
 and start with JDK 21. On macOS, select it explicitly (the default `java` may be a
 different version):
 
@@ -114,11 +115,21 @@ On the experiment slide, select a configured topic, send several records with `c
 
 The deck keeps one WebSocket alive across slide navigation and retries closed connections with capped backoff. Reconnect does not replay missed observations. A subscription confirms the viewer connection, not Kafka partition assignment; wait for the backend's assignment log before presenting. Opening another window adds a viewer, not a Kafka consumer.
 
-Use arrow keys to navigate, Esc for overview, and F for fullscreen. Form controls retain their normal keyboard behavior. Pinned reveal.js 5.2.1 assets and their MIT license are included under the shared `/kafka-demo/vendor/reveal/` resource path. The slides need no external network access or frontend build at runtime.
+Use arrow keys to navigate, Esc for overview, and F for fullscreen. Form controls retain their normal keyboard behavior. Pinned reveal.js 5.2.1 assets and their MIT license are included under the shared `/toolkit/vendor/reveal/` resource path. The slides need no external network access or frontend build at runtime.
 
-To refresh the bundled library after intentionally changing its version in `package.json`, run `npm install` and `npm run vendor` in the core checkout, then commit the lockfile and vendor assets. For an unchanged lockfile, use `npm ci` instead. Gradle includes the checked-in assets in the application JAR.
+### Toolkit maintenance
 
-The frontend is plain JavaScript served by Spring Boot from `src/main/resources/static`, using same-origin HTTP and WebSocket URLs. `index.html` defines the explanations and live demos, `js/slides.js` wires navigation and controls, `js/live-client.js` adds experiments to core transport, and `js/concepts/partitioning.js` renders observations. New concepts register a mount function that returns `onRecord` and `reset`, with optional `onExperiment` for experiment snapshots. Commands are wired separately in `js/controls`.
+Participants can skip this section. Both dependencies are local development builds
+at `0.1.0-dev.0`. See [the dependency decision](docs/adr/ADR-00004-toolkit.md)
+for provenance and upgrades. With Node 22+ run `npm ci` and `npm run assets:check`.
+After an intentional package upgrade run `npm run assets:sync`, check again and
+commit the lockfile, archive and all of `src/main/resources/static/toolkit/`.
+Keep local modifications outside that directory. Run `./gradlew check` for the
+JVM suite and executable JAR ownership check. To test a backend source change,
+use `./gradlew -PkafkaDemoCore=/path/to/kafka-demo check`. Omit that property
+to return to the staged backend.
+
+The frontend is plain JavaScript served by Spring Boot from `src/main/resources/static`, using same-origin HTTP and WebSocket URLs. `index.html` defines the explanations and live demos, `js/slides.js` wires navigation and controls, `js/live-client.js` adds experiments to the local Kafka adapter, and `js/concepts/partitioning.js` renders observations. New concepts register a mount function that returns `onRecord` and `reset`, with optional `onExperiment` for experiment snapshots. Commands are wired separately in `js/controls`.
 
 ## Produce a record with curl
 
@@ -186,7 +197,7 @@ Export any overrides in the shell before starting; Spring does not automatically
 For example, after creating both topics:
 
 ```sh
-KAFKA_TOPICS=kafka-demo,orders DEMO_EXPERIMENT_ENABLED=false KAFKA_DEFAULT_TOPIC=orders ./gradlew -PkafkaDemoCore=../kafka-demo bootRun
+KAFKA_TOPICS=kafka-demo,orders DEMO_EXPERIMENT_ENABLED=false KAFKA_DEFAULT_TOPIC=orders ./gradlew bootRun
 ```
 
 All standard `spring.kafka.*` properties remain available for security and consumer/producer tuning. The HTTP API has no authentication and defaults to loopback for local workshops. HTTP browser CORS is not enabled; the slides use the backend's origin. When changing `PORT` or the browser hostname, include that origin in `WEBSOCKET_ALLOWED_ORIGINS`.
@@ -241,13 +252,13 @@ and shared configuration are described below.
 | Class / file | Responsibility and useful changes to inspect |
 | --- | --- |
 | [Application](src/main/kotlin/io/bekk/kafkalessons/Application.kt) | Boot entry point; discovers components and configuration properties. |
-| [DemoProperties](../kafka-demo/backend/src/main/kotlin/io/bekk/kafkademo/core/DemoProperties.kt) | Holds and validates the topic allowlist and producer default; transport origins are configured separately. |
-| [MessageController](../kafka-demo/backend/src/main/kotlin/io/bekk/kafkademo/core/MessageController.kt) | Lists configured topics, validates production requests, sends through `KafkaTemplate`, and returns acknowledgment metadata. Request/response data classes live here too. |
-| [TopicConsumer](../kafka-demo/backend/src/main/kotlin/io/bekk/kafkademo/core/TopicConsumer.kt) | Converts Spring Kafka listener records into the `ConsumedMessage` envelope defined in the same file, then publishes to viewers. |
+| `DemoProperties.kt` | Holds and validates the topic allowlist and producer default; transport origins are configured separately. |
+| `MessageController.kt` | Lists configured topics, validates production requests, sends through `KafkaTemplate`, and returns acknowledgment metadata. Request/response data classes live here too. |
+| `TopicConsumer.kt` | Converts Spring Kafka listener records into the `ConsumedMessage` envelope defined in the same file, then publishes to viewers. |
 | [ExperimentController](src/main/kotlin/io/bekk/kafkalessons/ExperimentController.kt) | Thin HTTP adapter for runtime snapshots and commands; translates command failures into HTTP responses. |
 | [ExperimentRuntime](src/main/kotlin/io/bekk/kafkalessons/ExperimentRuntime.kt) | Validates experiment commands; owns worker lifecycle, per-group delay, bounded workloads/history, broker sampling and inactive-group offset resets. Its private `Worker` contains the plain `KafkaConsumer` poll/process/commit loop. |
-| [TopicWebSocketHandler](../kafka-demo/backend/src/main/kotlin/io/bekk/kafkademo/core/TopicWebSocketHandler.kt) | Owns viewer connections, bounded queues and sender threads; fans out by topic and disconnects slow viewers. Retains the latest experiment snapshot for reconnects, but no consumed-record replay buffer. |
-| [WebSocketConfiguration](../kafka-demo/backend/src/main/kotlin/io/bekk/kafkademo/core/WebSocketConfiguration.kt) | Registers the socket route, origin allowlist and topic-checking handshake; `KafkaObserverConfiguration` supplies topic validation and the listener topic names. |
+| `TopicWebSocketHandler.kt` | Owns viewer connections, bounded queues and sender threads; fans out by topic and disconnects slow viewers. Retains the latest experiment snapshot for reconnects, but no consumed-record replay buffer. |
+| `WebSocketConfiguration.kt` | Registers the socket route, origin allowlist and topic-checking handshake; `KafkaObserverConfiguration` supplies topic validation and the listener topic names. |
 | [application.yml](src/main/resources/application.yml) | Supplies cluster connection, observer group, acknowledgment policy, producer settings and environment overrides. |
 
 The WebSocket boundary keeps socket writes off Kafka's listener thread. A
@@ -258,13 +269,13 @@ processing step is a configurable sleep, not an external business operation.
 ## Tests
 
 ```sh
-./gradlew -PkafkaDemoCore=../kafka-demo test
-./gradlew -PkafkaDemoCore=../kafka-demo bootJar
+./gradlew test
+./gradlew bootJar
 ```
 
 Lesson integration tests use an embedded KRaft broker for experiment membership, processing, commits and replay. Core tests separately cover HTTP/WebSocket fan-out, topic isolation, no-viewer commits, request validation and slow viewers. No backend test depends on the workshop broker.
 
-Browser smoke tests require the running application and its Kafka consumer to have partition assignments. They **produce six records** into the configured default topic, check real acknowledgments against observed cards, bounded display history, literal rendering of HTML-like input, navigation without socket replacement, reconnect, and a simulated HTTP failure:
+Use [the isolated test server](#verify-without-external-infrastructure) for the full suite. It starts and stops experiment workers and produces workloads. Browser smoke tests require the running application and its Kafka consumer to have partition assignments. They **produce six records** into the configured default topic, check real acknowledgments against observed cards, bounded display history, literal rendering of HTML-like input, navigation without socket replacement, reconnect, and a simulated HTTP failure:
 
 ```sh
 npm ci
@@ -284,13 +295,13 @@ This opens two WebSocket subscriptions, produces via HTTP, and checks both viewe
 
 ### Build with Docker
 
-From this project root, with both sibling checkouts present:
+From this project root:
 
 ```sh
 docker run --rm \
-  -v "$PWD:/projects/kafka-lessons" -v "$PWD/../kafka-demo:/projects/kafka-demo" \
-  -v kafka-demo-gradle-cache:/home/gradle/.gradle -w /projects/kafka-lessons \
-  gradle:8.14.3-jdk21 gradle --no-daemon -PkafkaDemoCore=../kafka-demo test bootJar
+  -v "$PWD:/projects/kafka-lessons" \
+  -v kafka-lessons-gradle-cache:/home/gradle/.gradle -w /projects/kafka-lessons \
+  gradle:8.14.3-jdk21 gradle --no-daemon test bootJar
 ```
 
 A packaged application contains its shared libraries and needs no sibling checkout
@@ -316,7 +327,7 @@ sampling and rejects experiment commands. If the lab topic is absent, also remov
 it from the observer's topic allowlist:
 
 ```sh
-KAFKA_TOPICS=kafka-demo DEMO_EXPERIMENT_ENABLED=false ./gradlew -PkafkaDemoCore=../kafka-demo bootRun
+KAFKA_TOPICS=kafka-demo DEMO_EXPERIMENT_ENABLED=false ./gradlew bootRun
 ```
 
 For Docker, pass `-e DEMO_EXPERIMENT_ENABLED=false -e KAFKA_TOPICS=kafka-demo`
@@ -392,7 +403,7 @@ The backend tests use embedded Kafka. For the full browser suite, run this in on
 terminal (JDK 21); it starts a temporary real broker and the lesson application:
 
 ```sh
-./gradlew -PkafkaDemoCore=../kafka-demo browserTestServer
+./gradlew browserTestServer
 ```
 
 In another terminal:
@@ -441,8 +452,7 @@ docker compose -f compose.poc.yml logs --tail=50 app legacy-forward
 ```
 
 If Compose is installed as a standalone command, use `docker-compose` in place of
-`docker compose`. The build script needs the sibling core checkout; running or
-recreating the containers does not. Each image contains its own executable JAR.
+`docker compose`. Each image contains its own executable JAR.
 After a source change, rebuild the image and run `up -d --no-build` again.
 
 Open [the introduction](http://localhost:8080/) or [the live demos](http://localhost:8080/#/partitioning).
@@ -472,8 +482,8 @@ reachable configured Kafka cluster without it.
 
 `Application.kt` explicitly imports core Kafka production, observation and connection
 configuration. `ExperimentRuntime.kt` owns workers, workloads and offset reset commands.
-`js/live-client.js` adds experiment validation/freshness to core's `KafkaClient`.
-Core frontend assets are served under `/kafka-demo/`; local lesson assets are under
+`js/live-client.js` adds experiment validation/freshness to the local `js/kafka-client.js`.
+Toolkit assets are served under `/toolkit/`; local lesson assets are under
 `/js/` and `/css/`. See [authoring](docs/ADDING_LESSONS.md).
 
 ## Planned lessons

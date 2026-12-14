@@ -1,4 +1,4 @@
-import { KafkaClient } from '/kafka-demo/js/kafka-client.js';
+import { KafkaClient } from './kafka-client.js';
 export class LiveClient extends KafkaClient {
   constructor() {
     super();

@@ -8,3 +8,4 @@ Application-specific decisions:
 
 - [00001: A dedicated consumer creates the notification demo effect](ADR-00001-notification-effect-demo.md)
 - [00002: The notification result crosses a second Kafka topic](ADR-00002-confirmation-event-chain.md)
+- [ADR 00004: toolkit and backend dependencies](ADR-00004-toolkit.md)

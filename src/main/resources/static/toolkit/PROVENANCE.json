@@ -1,0 +1,43 @@
+{
+  "repository": "https://github.com/BrynjulvBrynjulvsen/kafka-demo",
+  "revision": "937b37a6f73d21690628341d6760c8f02b4025af",
+  "revealVersion": "5.2.1",
+  "files": [
+    {
+      "source": "presentation/src/main/resources/META-INF/resources/kafka-demo/js/deck.js",
+      "target": "js/deck.js",
+      "sha256": "044e94af0c163bfda1494647916ce503aa762c746b604c504ab0fdf55e839062",
+      "modified": false
+    },
+    {
+      "source": "presentation/src/main/resources/META-INF/resources/kafka-demo/js/live-client.js",
+      "target": "js/live-client.js",
+      "sha256": "a6cdb1a94144ec1e22fed6f831d338524cadd10af0547347a9a287b054ac2fe6",
+      "modified": false
+    },
+    {
+      "source": "presentation/src/main/resources/META-INF/resources/kafka-demo/css/theme.css",
+      "target": "css/compatibility.css",
+      "sha256": "6d1a0a8addb2cc8d636b812b7195ae0c3ccef308c931cdfed9be52df727e6bc4",
+      "modified": false
+    },
+    {
+      "source": "presentation/src/main/resources/META-INF/resources/kafka-demo/vendor/reveal/LICENSE",
+      "target": "vendor/reveal/LICENSE",
+      "sha256": "34014800f4126ac2525e224166f099f26628612e95c41f76d70841b63138c989",
+      "modified": false
+    },
+    {
+      "source": "presentation/src/main/resources/META-INF/resources/kafka-demo/vendor/reveal/reveal.css",
+      "target": "vendor/reveal/reveal.css",
+      "sha256": "68f915a11ebf7203c0446576b7e952ff61c5dd02134a8a226ffaf62ed42136d2",
+      "modified": false
+    },
+    {
+      "source": "presentation/src/main/resources/META-INF/resources/kafka-demo/vendor/reveal/reveal.esm.js",
+      "target": "vendor/reveal/reveal.esm.js",
+      "sha256": "50e198be47bef94b553614bdc34979ac60f0a3c24a0280ff378fc3e877a64f01",
+      "modified": false
+    }
+  ]
+}

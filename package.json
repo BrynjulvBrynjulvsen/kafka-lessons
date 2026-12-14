@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "assets:sync": "demo-browser-assets sync src/main/resources/static/toolkit",
+    "assets:check": "demo-browser-assets check src/main/resources/static/toolkit",
     "test:browser": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0"
+    "@playwright/test": "^1.63.0",
+    "demo-browser-local": "file:vendor/demo-browser-local-0.1.0-dev.0.tgz"
   }
 }

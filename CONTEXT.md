@@ -1,11 +1,18 @@
 # Current implementation
 
-Split from the combined kafka-demo application on 2026-09-12. Kotlin sources live
-under `src/main/kotlin/io/bekk/kafkalessons`. This is an independent Spring Boot build;
-use `-PkafkaDemoCore=../kafka-demo` to consume the sibling library sources explicitly.
-Core artifacts are `io.bekk.kafkademo:backend:0.1.0-SNAPSHOT` and
-`io.bekk.kafkademo:presentation:0.1.0-SNAPSHOT`. Build both demos against the same core
-revision until released artifacts establish independent version boundaries.
+## Toolkit port, 2026-12-14
+
+The default build uses the staged Kafka backend and the browser distribution
+under /toolkit/. KafkaClient remains local. See docs/adr/ADR-00004-toolkit.md
+for dependency maintenance. The groups lesson shows broker samples alongside
+transport status and inspects the actual subscription and poll in ExperimentRuntime.kt.
+
+Verified the port in a standalone copy using cached dependencies. npm ci --offline,
+npm run assets:check and ./gradlew --offline check passed (3 JVM tests and the
+executable JAR check). All 8 Chrome tests passed against browserTestServer.
+Embedded Kafka covered keyed sends, observer offsets, group membership and the
+notification chain. Fixtures covered passive navigation, staleness and failures.
+The external kafka-demo package checker still expects the legacy presentation JAR.
 
 See README for current runtime configuration and docs/ADDING_LESSONS.md for extension
 contracts. Runtime observations in the old core ADRs are historical, not proof of
